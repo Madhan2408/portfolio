@@ -1235,3 +1235,15 @@ footer {
     }
 }
 
+.visitor-counter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+
