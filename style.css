@@ -1055,3 +1055,152 @@ footer {
 .profile-360:hover .profile-360-inner {
     animation-play-state: paused;
 }
+
+
+/* =================================
+   CONSULTANCY WORK SECTION
+================================= */
+
+.consultancy-gallery {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 20px;
+    margin-top: 25px;
+    align-items: stretch;
+}
+
+/* Vertical Image */
+
+.consultancy-vertical {
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f1f1f1;
+}
+
+.consultancy-vertical img {
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Horizontal Images */
+
+.consultancy-horizontal {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 20px;
+    min-width: 0;
+}
+
+.consultancy-photo {
+    width: 100%;
+    height: 205px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f1f1f1;
+}
+
+.consultancy-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Hover Effect */
+
+.consultancy-vertical:hover img,
+.consultancy-photo:hover img {
+    transform: scale(1.04);
+}
+
+.consultancy-vertical,
+.consultancy-photo {
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    transition: box-shadow 0.3s ease;
+}
+
+.consultancy-vertical:hover,
+.consultancy-photo:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .consultancy-gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .consultancy-vertical {
+        min-height: 400px;
+    }
+
+    .consultancy-vertical img {
+        min-height: 400px;
+    }
+
+    .consultancy-horizontal {
+        grid-template-rows: auto;
+        gap: 15px;
+    }
+
+    .consultancy-photo {
+        height: 220px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .consultancy-vertical,
+    .consultancy-vertical img {
+        min-height: 320px;
+    }
+
+    .consultancy-photo {
+        height: 190px;
+    }
+}
+
+
+/* Consultancy Image Lightbox */
+
+#consultancyLightbox {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+#consultancyLightbox.active {
+    display: flex;
+}
+
+#consultancyLightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.consultancy-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
