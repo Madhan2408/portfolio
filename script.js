@@ -141,3 +141,63 @@ document.addEventListener('DOMContentLoaded', function () {
     render();
     startTimer();
 });
+
+
+/* =================================
+   CONSULTANCY IMAGE VIEWER
+================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const consultancyImages = document.querySelectorAll(
+        "#consultancy .consultancy-gallery img"
+    );
+
+    const lightbox = document.createElement("div");
+
+    lightbox.id = "consultancyLightbox";
+
+    lightbox.innerHTML = `
+        <span class="consultancy-close">&times;</span>
+        <img src="" alt="Consultancy Work Preview">
+    `;
+
+    document.body.appendChild(lightbox);
+
+    const previewImage = lightbox.querySelector("img");
+    const closeButton = lightbox.querySelector(".consultancy-close");
+
+    consultancyImages.forEach(function (img) {
+
+        img.addEventListener("click", function () {
+
+            if (!img.complete || img.naturalWidth === 0) return;
+
+            previewImage.src = img.src;
+            lightbox.classList.add("active");
+
+        });
+
+    });
+
+    closeButton.addEventListener("click", function () {
+        lightbox.classList.remove("active");
+    });
+
+    lightbox.addEventListener("click", function (e) {
+
+        if (e.target === lightbox) {
+            lightbox.classList.remove("active");
+        }
+
+    });
+
+    document.addEventListener("keydown", function (e) {
+
+        if (e.key === "Escape") {
+            lightbox.classList.remove("active");
+        }
+
+    });
+
+});
