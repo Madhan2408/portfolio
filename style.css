@@ -1057,11 +1057,14 @@ footer {
 }
 
 
+
 /* =================================
    CONSULTANCY WORK SECTION
 ================================= */
 
 .consultancy-gallery {
+    --consultancy-height: 450px;
+
     display: grid;
     grid-template-columns: 0.85fr 1.5fr;
     gap: 20px;
@@ -1073,8 +1076,7 @@ footer {
 
 .consultancy-vertical {
     width: 100%;
-    height: 100%;
-    min-height: 430px;
+    height: var(--consultancy-height);
     overflow: hidden;
     border-radius: 14px;
     background: #f1f1f1;
@@ -1083,24 +1085,26 @@ footer {
 .consultancy-vertical img {
     width: 100%;
     height: 100%;
-    min-height: 430px;
     object-fit: cover;
     display: block;
     transition: transform 0.5s ease;
 }
 
-/* Horizontal Images */
+/* Two Horizontal Images */
 
 .consultancy-horizontal {
     display: grid;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: 20px;
+    height: var(--consultancy-height);
     min-width: 0;
+    min-height: 0;
 }
 
 .consultancy-photo {
     width: 100%;
-    height: 205px;
+    height: 100%;
+    min-height: 0;
     overflow: hidden;
     border-radius: 14px;
     background: #f1f1f1;
@@ -1142,65 +1146,24 @@ footer {
     }
 
     .consultancy-vertical {
-        min-height: 400px;
-    }
-
-    .consultancy-vertical img {
-        min-height: 400px;
+        height: 400px;
     }
 
     .consultancy-horizontal {
-        grid-template-rows: auto;
+        height: 400px;
         gap: 15px;
-    }
-
-    .consultancy-photo {
-        height: 220px;
     }
 }
 
 @media (max-width: 480px) {
 
-    .consultancy-vertical,
-    .consultancy-vertical img {
-        min-height: 320px;
+    .consultancy-vertical {
+        height: 320px;
     }
 
-    .consultancy-photo {
-        height: 190px;
+    .consultancy-horizontal {
+        height: 320px;
+        gap: 12px;
     }
 }
 
-
-/* Consultancy Image Lightbox */
-
-#consultancyLightbox {
-    display: none;
-    position: fixed;
-    z-index: 99999;
-    inset: 0;
-    background: rgba(0,0,0,0.92);
-    justify-content: center;
-    align-items: center;
-    padding: 30px;
-}
-
-#consultancyLightbox.active {
-    display: flex;
-}
-
-#consultancyLightbox img {
-    max-width: 90%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 10px;
-}
-
-.consultancy-close {
-    position: absolute;
-    top: 20px;
-    right: 35px;
-    color: white;
-    font-size: 40px;
-    cursor: pointer;
-}
