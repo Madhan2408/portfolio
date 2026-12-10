@@ -1247,3 +1247,33 @@ footer {
     flex-wrap: wrap;
 }
 
+.frames-2 {
+    display: flex;
+    width: 400%;
+    animation: scrollFrames2 12s linear infinite;
+}
+
+.frames-2 img {
+    width: 25%;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+@keyframes scrollFrames2 {
+    0%, 20% {
+        transform: translateX(0);
+    }
+    25%, 45% {
+        transform: translateX(-25%);
+    }
+    50%, 70% {
+        transform: translateX(-50%);
+    }
+    75%, 95% {
+        transform: translateX(-75%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
