@@ -1259,21 +1259,27 @@ footer {
     object-fit: cover;
 }
 
-@keyframes scrollFrames2 {
-    0%, 20% {
+
+.frames-2 {
+    display: flex;
+    width: 200%;
+    animation: motivatedScroll 8s linear infinite;
+}
+
+.frames-2 img {
+    width: 50%;
+    flex: 0 0 50%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes motivatedScroll {
+    0% {
         transform: translateX(0);
-    }
-    25%, 45% {
-        transform: translateX(-25%);
-    }
-    50%, 70% {
-        transform: translateX(-50%);
-    }
-    75%, 95% {
-        transform: translateX(-75%);
     }
     100% {
-        transform: translateX(0);
+        transform: translateX(-100%);
     }
 }
+
 
